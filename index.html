@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Motor 3D Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DC Motor 3D Simulation</h1>
+            <p class="subtitle">Interactive visualization of how a DC motor works</p>
+        </header>
+
+        <div class="main-content">
+            <div class="simulation-container">
+                <div id="canvas-container"></div>
+                
+                <div class="controls">
+                    <button id="play-pause-btn" class="control-btn">▶ Play</button>
+                    <div class="speed-control">
+                        <label for="speed-slider">Current:</label>
+                        <input type="range" id="speed-slider" min="0" max="5" step="0.1" value="1">
+                        <span id="speed-value">1.0 A</span>
+                    </div>
+                    <button id="reset-btn" class="control-btn">Reset</button>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-section">
+                    <h2>How DC Motors Work</h2>
+                    <p>A DC (Direct Current) motor converts electrical energy into mechanical rotation through electromagnetic principles.</p>
+                    
+                    <h3>Key Components:</h3>
+                    <ul>
+                        <li><strong>Stator:</strong> The stationary outer part containing permanent magnets (shown in blue/red)</li>
+                        <li><strong>Rotor (Armature):</strong> The rotating part with wire coils (shown in gray with copper windings)</li>
+                        <li><strong>Commutator:</strong> The rotating switch that reverses current direction (shown in orange)</li>
+                        <li><strong>Brushes:</strong> Conducting contacts that supply current to the commutator (shown in yellow)</li>
+                    </ul>
+
+                    <h3>How It Works:</h3>
+                    <ol>
+                        <li>Current flows from the power source through the brushes</li>
+                        <li>The brushes contact the commutator, which is connected to the rotor coils</li>
+                        <li>The current in the coils creates a magnetic field</li>
+                        <li>This magnetic field interacts with the permanent magnets in the stator</li>
+                        <li>Opposite poles attract and like poles repel, causing rotation</li>
+                        <li>The commutator switches the current direction as the rotor rotates, maintaining continuous rotation</li>
+                    </ol>
+
+                    <div class="legend">
+                        <h3>Color Legend:</h3>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4169E1;"></span>
+                            <span>North Pole (N) - Permanent Magnet</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #DC143C;"></span>
+                            <span>South Pole (S) - Permanent Magnet</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #888888;"></span>
+                            <span>Rotor (Armature) Core</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #D2691E;"></span>
+                            <span>Commutator</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FFD700;"></span>
+                            <span>Brushes</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #B87333;"></span>
+                            <span>Copper Windings</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+
